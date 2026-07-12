@@ -27,6 +27,14 @@ const transporter = nodemailer.createTransport({
   }
 });
 
+// ========== 2. ROUTE RACINE ==========
+app.get('/', (req, res) => {
+  res.send('🦚 Serveur PaonConnect est opérationnel !');
+});
+
+// ========== 3. CONFIGURATION EMAIL ==========
+// ... (le reste du code)
+
 app.post('/api/send-email', async (req, res) => {
   const { email, prenom, identifiant, code } = req.body;
 
@@ -103,8 +111,8 @@ app.post('/api/send-email', async (req, res) => {
 });
 
 // ========== 3. SERVEUR HTTP ==========
-const server = app.listen(PORT, () => {
-  console.log(`✅ Serveur PaonConnect lancé sur http://localhost:${PORT}`);
+const server = app.listen(PORT, '0.0.0.0', () => {
+  console.log(`✅ Serveur PaonConnect lancé sur http://0.0.0.0:${PORT}`);
 });
 
 // ========== 4. SOCKET.IO ==========
